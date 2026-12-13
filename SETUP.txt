@@ -1,0 +1,64 @@
+Paperflip | GitHub Actions to pub.dev
+
+Normal pushes to main and pull requests keep using the current CI.
+Publishing is a separate job: it requires a stable version tag that matches
+pubspec.yaml, points to a commit on main, and passes the pub.dev environment's
+approval rules. It uses Dart's GitHub OIDC workflow, without a stored token.
+
+1. Add the workflow to your release PR.
+
+   Extract the ZIP. From a clean Paperflip checkout on fix/multiplatform-update:
+
+     git apply --check /absolute/path/to/paperflip-pubdev-ci.patch
+     git apply /absolute/path/to/paperflip-pubdev-ci.patch
+     git add .github/workflows/publish.yml
+     git commit -m "Add trusted publishing workflow for pub.dev"
+     git push origin fix/multiplatform-update
+
+   If using GitHub's file editor, copy publish.yml into
+   .github/workflows/publish.yml on the PR branch instead. Do not apply the
+   patch as well. Neither adding this workflow nor merging it publishes anything.
+
+2. Configure the approval gate and trusted publishing once.
+
+   GitHub: https://github.com/jeryjohn/paperflip/settings/environments
+   Create an environment named pub.dev and set yourself as a required reviewer.
+   If you are the only maintainer, leave Prevent self-review off so you can
+   approve your own release run. Under Deployment branches and tags, optionally
+   permit only version tags (a Tag rule of v*). Keep tag-push access restricted
+   to release maintainers.
+
+   Pub.dev (signed in as a Paperflip uploader):
+   https://pub.dev/packages/paperflip/admin
+   Under Automated publishing, enable publishing from GitHub Actions.
+   Repository: jeryjohn/paperflip
+   Tag pattern: v{{version}}
+   Select Require GitHub Actions environment and use pub.dev.
+
+3. Release only when you intend to publish.
+
+   Merge the PR only after the platform checks pass. After the checks on main
+   pass, confirm pubspec.yaml has the intended version and push only the matching
+   new tag on that tested commit. For the first automated 0.1.1 release:
+
+     git switch main
+     git pull --ff-only
+     git tag v0.1.1
+     git push origin refs/tags/v0.1.1
+
+   Then approve the Publish Paperflip to pub.dev run in GitHub Actions. Check
+   the run and https://pub.dev/packages/paperflip/versions to verify publication.
+   Do not push a version tag just to test the workflow.
+
+For later releases, bump pubspec.yaml and update the changelog in a PR.
+Everyday changes to main do not create a new pub.dev version.
+Direct GitHub publishing on every merge isn't supported by pub.dev's
+GitHub Actions integration: the publishing run must come from a tag push.
+
+Verified locally: actionlint, patch application, and tag checks for valid,
+mismatched, prerelease, normal branch, and off-main cases. GitHub settings,
+OIDC authentication, and actual publishing were not exercised.
+
+Official guides:
+https://dart.dev/tools/pub/automated-publishing
+https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments

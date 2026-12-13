@@ -1,0 +1,52 @@
+name: Publish Paperflip to pub.dev
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paperflip-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-release:
+    if: github.repository == 'jeryjohn/paperflip'
+    name: Verify the release tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Match the tag to pubspec.yaml and main
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" != tag || ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::A stable version tag such as v0.1.1 is required."
+            exit 1
+          fi
+          version="$(awk '$1 == "version:" { print $2; exit }' pubspec.yaml | tr -d "\"'")"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The tag must match the version in pubspec.yaml."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD refs/remotes/origin/main; then
+            echo "::error::The tagged commit must be on main."
+            exit 1
+          fi
+
+  publish:
+    name: Publish with pub.dev trusted publishing
+    needs: verify-release
+    permissions:
+      contents: read
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      environment: pub.dev
+      use-flutter: true
