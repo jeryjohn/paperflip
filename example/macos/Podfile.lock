@@ -1,6 +1,6 @@
 PODS:
   - FlutterMacOS (1.0.0)
-  - paperflip (0.1.0):
+  - paperflip (0.1.1):
     - FlutterMacOS
 
 DEPENDENCIES:
@@ -15,7 +15,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   FlutterMacOS: d0db08ddef1a9af05a5ec4b724367152bb0500b1
-  paperflip: 29835172144a69427b8c272af878901089640e19
+  paperflip: 2501a5fdf4cda30119a6a80e0185409350378f56
 
 PODFILE CHECKSUM: 54d867c82ac51cbd61b565781b9fada492027009
 
