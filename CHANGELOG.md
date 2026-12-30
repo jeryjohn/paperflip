@@ -6,6 +6,13 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-31
+
+### Changed
+
+- Updated `README.md` with PDF, EPUB, and custom widget demo GIFs referencing absolute GitHub raw URLs on `main`.
+- Added `doc/demos/.pubignore` to exclude `*.gif` demo files from the published pub.dev package archive.
+
 ## [0.1.1] - 2026-11-01
 
 ### Added
