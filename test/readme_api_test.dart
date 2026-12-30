@@ -32,17 +32,22 @@ void main() {
     epub.setLineHeight(1.8);
     epub.setMargin(24);
     epub.setTheme(EpubTheme.sepia);
+    epub.setSettings(const EpubReaderSettings(fontFamily: 'Georgia'));
     epub.goToChapter(3);
     epub.nextChapter();
     epub.previousChapter();
     expect(epub.totalPages, isA<int>());
     expect(epub.progress, isA<double>());
     expect(epub.locator, isA<EpubLocator>());
+    expect(epub.document, isNull);
     expect(epub.toc, isA<List<EpubTocEntry>>());
 
     // Flip controller surface
     controller.flipNext();
     controller.flipPrev();
+    controller.flipNext(corner: FlipCorner.topRight);
+    controller.nextPage(animate: true);
+    controller.jumpToPage(12);
     controller.nextPage();
     controller.previousPage();
     controller.goToPage(12);
@@ -69,6 +74,12 @@ void main() {
     MeshPaperFlip(
       pageCount: 20,
       pageBuilder: (c, i, constraints) => const SizedBox.shrink(),
+      showShadow: false,
+      cornerGrabZone: 0,
+      meshColumns: 48,
+      capturePixelRatio: 3,
+      contentVersion: 1,
+      useVolumeKeys: true,
     );
     PaperFlipPdf(
       source: PdfDocumentRefFile('/path/to/file.pdf'),
