@@ -18,9 +18,9 @@ All three use the same mesh-based 3D rendering engine, so you can bring the same
     <th align="center">Custom widgets</th>
   </tr>
   <tr>
-    <td align="center"><img src="doc/demos/pdf.gif" width="240" alt="PDF demo: dragging pages to curl them, then jumping to page 23"></td>
-    <td align="center"><img src="doc/demos/epub.gif" width="240" alt="EPUB demo: page curls, font size changes that reflow the text, and light, sepia and dark themes"></td>
-    <td align="center"><img src="doc/demos/custom.gif" width="240" alt="Custom widget demo: page curls, the curl animation switched off and on, and jumps to the last and first page"></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/jeryjohn/paperflip/main/doc/demos/pdf.gif" width="240" alt="PDF demo: dragging pages to curl them, then jumping to page 23"></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/jeryjohn/paperflip/main/doc/demos/epub.gif" width="240" alt="EPUB demo: page curls, font size changes that reflow the text, and light, sepia and dark themes"></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/jeryjohn/paperflip/main/doc/demos/custom.gif" width="240" alt="Custom widget demo: page curls, the curl animation switched off and on, and jumps to the last and first page"></td>
   </tr>
 </table>
 
